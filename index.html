@@ -113,7 +113,7 @@ const SIGNS={"1": "data:image/webp;base64,UklGRrBgAABXRUJQVlA4IKRgAACwSQGdASosAa
 const sign=t=>{const m=t.match(/^Table (\d+)$/);return m&&SIGNS[m[1]]?`<div class="sign"><img src="${SIGNS[m[1]]}" alt="Table ${m[1]} sign" width="300" height="420"><p>Look for this sign at your table</p></div>`:""};
 const nm=s=>s.replace(/\d+/g,m=>`<span class="n">${m}</span>`);
 function lineup(g){
-out.innerHTML=`<div class="lu"><div class="top"><div>Starting Lineup</div><h2>${nm(g.t)}</h2></div>${sign(g.t)}<div class="meta"><span>Home team: Andrés &amp; Jasmine Tejeda</span><span>${nm(String(g.list.length))} at bat</span></div><ol>${g.list.map(x=>`<li class="${x===g.n?"me":""}">${nm(esc(x))}</li>`).join("")}</ol><p class="ft">Play ball! Enjoy the celebration.</p></div><button class="back" id="bk">Search again</button>`;
+out.innerHTML=`<div class="lu"><div class="top"><div>Starting Lineup</div><h2>${nm(g.t)}</h2></div>${sign(g.t)}<div class="meta"><span>Home team: Andrés &amp; Jasmine Tejeda</span><span>${g.list.length} at your table</span></div><ol>${g.list.map(x=>`<li class="${x===g.n?"me":""}">${nm(esc(x))}</li>`).join("")}</ol><p class="ft">Play ball! Enjoy the celebration.</p></div><button class="back" id="bk">Search again</button>`;
 document.getElementById("bk").onclick=()=>{q.value="";out.innerHTML="";q.focus()};
 }
 function search(){
