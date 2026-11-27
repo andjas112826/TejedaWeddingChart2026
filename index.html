@@ -36,7 +36,7 @@ button:active{background:#0e3386}
 .lu{font-family:Playfair,Georgia,"Times New Roman",serif;background:#ffffff;border:2px solid #0e3386;outline:1px solid #9fb5e6;outline-offset:3px;border-radius:2px;padding:0 0 14px;font-family:inherit;text-align:left}
 .lu .top{background:#0e3386;color:#fff;text-align:center;padding:14px 8px 12px}
 .lu .top div{text-transform:uppercase;letter-spacing:.25em;font-size:.9rem;font-family:Playfair,Georgia,"Times New Roman",serif}
-.lu .top h2{margin:4px 0 2px;font:400 clamp(2.4rem,13vw,3.8rem)/1.05 Bernard,Impact,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.lu .top h2{margin:4px 0 2px;font:400 clamp(2.2rem,11.5vw,3.8rem)/1.05 Bernard,Impact,sans-serif;letter-spacing:.06em;text-transform:uppercase}
 .lu .meta{display:flex;justify-content:space-between;padding:10px 16px 6px;font-size:.95rem;font-style:normal;color:#51628a;border-bottom:2px solid #0e3386}
 .lu ol{list-style:none;margin:0;padding:0}
 .lu li{display:flex;align-items:baseline;gap:12px;padding:8px 16px;border-bottom:1px solid #d3def3;font-size:1.1rem;font-family:Playfair,Georgia,"Times New Roman",serif}
@@ -73,13 +73,13 @@ input{border-color:#c9a96a}
 <p class="fs">Forever Starts Now</p>
 <div class="date">11-28-26</div>
 <h1>Jasmine &amp; Andrés Tejeda</h1>
-<p class="sub">Welcome to the show! Find your spot in our lineup.</p>
+<p class="sub">Welcome to the party! Find your spot in our lineup.</p>
 <div class="sr"><input id="q" type="search" placeholder="Your name" autocomplete="off" autocapitalize="words" aria-label="Search your name"><button id="go" type="button">Search</button></div>
 <div id="out" class="res"></div>
 </main>
 <script>
 const T=[
-["Groomsmen table","Rafael Gutierrez|Nate Vander Bleek|Edgar Avelar|David Carreon|Marcus Giovanni Garcia|Jose Sandoval|Cristian Tejeda|Manuel Toledo Jr.|Jacob Vandegrift|Joel Vandegrift|Christopher Tejeda"],
+["Groomsmen’s Table","Rafael Gutierrez|Nate Vander Bleek|Edgar Avelar|David Carreon|Marcus Giovanni Garcia|Jose “Pepe” Sandoval|Cristian Tejeda|Manuel Toledo Jr.|Jacob Vandegrift|Joel Vandegrift|Christopher Tejeda"],
 ["Sweetheart table","Andrés Tejeda|Jasmine Tejeda"],
 ["Table 1","Laryssa Gonzalez|Lessly Reyes|Diego Reyes|Maricruz Martinez|Alejandro Martinez|Andrea Sandoval|Jose Carlos Sandoval"],
 ["Table 2","Stone Tejeda|Melina Vazquez|Jose Cruz|Victoria Tejeda-Gervais|Trevor Tejeda-Gervais|Francisco Vazquez Jr.|Kaela Holubek|Ivan Tejeda|Julie Tejeda|Elise Tejeda"],
@@ -93,7 +93,7 @@ const T=[
 ["Table 10","Guillermo Tejeda|Silvia Tejeda|Esther Avelar|Efrain Betancourt|Father Robert “Bobby” Kruger|Father Dominic Lazzaroni|Father Alejandro Marca Mansilla|David Power|Maria Power"],
 ["Table 11","Manuel Toledo Sr.|Guadalupe Toledo|Gerald Baggot|Karen Baggot|Rosa Godinez|Manuel Godinez|Melida Zeri|Daniel Zeri|Teresa Scalise"],
 ["Table 12","Elizabeth Gutierrez|Angel Gutierrez|Yasmin Gutierrez|Jovanny Gutierrez|Adriana Vargas|Julio Vargas|Belia Delgado|Blanca “Lucy” Sanchez|Teresa Delgado"],
-["Table 13","Suzy Lopez|Kaylene Lopez|Michael Pavone|Nikki Pavone|Milton Guerrero|Ghousia Guerrero|Brad Seward"],
+["Table 13","Suzy Lopez|Kaylene Lopez|Michael Pavone|Nikki Pavone|Brad Seward|Germy Terrazas"],
 ["Table 14","Maria Del Carmen Carreon|Hipolito Carreon|Martin Gutierrez|Marie Gutierrez|Candelaria Pizano|Luis Reyes|José Luis Pizano|Cande Pizano|Eduardo Pizano"],
 ["Table 15","Handel Tejeda|Natalie Tejeda|Imelda “Yunuen” Tejeda|Salvador Calvillo|Francisco “Paco” Vazquez Sr.|Zasha Vazquez|Emmanuel Marcha"],
 ["Table 16","Emma Peerenboom|Hunter Carrington|Danielle Nicole Guzman|Alexei West|Alejandra Godinez|Jessica Godinez|Mark Verduzco|Diana Andrea Martinez|Omar Vazquez"],
@@ -101,7 +101,7 @@ const T=[
 ["Table 18","Gilberto Avelar|Lupe Avelar|Axel Avelar|Katie Betancourt|Diego Betancourt|Victor Ruelas|Mario Ruelas|Christina Ruelas|Sophia Ruelas|Mateo Ruelas"],
 ["Table 19","Ricardo Avelar|Lily Avelar|Antonio Rodriguez|Irma Rodriguez|Alma Fabiola Chavez|Pilar Avelar|Anival Huaracha|Angel Mendoza|Veronica Mata|Sipriano Vasquez"],
 ["Table 20","Marcy Power|Matthew Power|Bridget Power|David Power Sr.|John Power|Lisa Power|Scott Kelly|Diane Kelly|Avy Grimm"],
-["Bridesmaids table","Kira Boulton|Yaxene Galvan|Clarissa Jaramillo|Grace Brenner|Blanca Martinez|Audry Schiffli|Brianna Callahan|Rebecca Fjeldstad|Maddie Loli|Gabriella Tejeda"]
+["Bridesmaids’ Table","Kira Boulton|Yaxene Galvan|Clarissa Jaramillo|Grace Brenner|Blanca Martinez|Audry Schiffli|Brianna Callahan|Rebecca Fjeldstad|Maddie Loli|Gabriella Tejeda"]
 ];
 const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[“”"’']/g,"").toLowerCase();
 const all=[];T.forEach(([t,s])=>{const n=s.split("|");n.forEach(x=>all.push({n:x,k:norm(x),t,list:n}))});
@@ -113,7 +113,7 @@ const SIGNS={"1": "data:image/webp;base64,UklGRrBgAABXRUJQVlA4IKRgAACwSQGdASosAa
 const sign=t=>{const m=t.match(/^Table (\d+)$/);return m&&SIGNS[m[1]]?`<div class="sign"><img src="${SIGNS[m[1]]}" alt="Table ${m[1]} sign" width="300" height="420"><p>Look for this sign at your table</p></div>`:""};
 const nm=s=>s.replace(/\d+/g,m=>`<span class="n">${m}</span>`);
 function lineup(g){
-out.innerHTML=`<div class="lu"><div class="top"><div>Starting Lineup</div><h2>${nm(g.t)}</h2></div>${sign(g.t)}<div class="meta"><span>Home team: Andrés &amp; Jasmine Tejeda</span><span>${g.list.length} at your table</span></div><ol>${g.list.map(x=>`<li class="${x===g.n?"me":""}">${nm(esc(x))}</li>`).join("")}</ol><p class="ft">Play ball! Enjoy the celebration.</p></div><button class="back" id="bk">Search again</button>`;
+out.innerHTML=`<div class="lu"><div class="top"><div>Starting Lineup</div><h2>${nm(g.t)}</h2></div>${sign(g.t)}<div class="meta"><span>Home team: Andrés &amp; Jasmine Tejeda</span><span>${g.list.length} at your table</span></div><ol>${[g.n,...g.list.filter(x=>x!==g.n)].map(x=>`<li class="${x===g.n?"me":""}">${nm(esc(x))}</li>`).join("")}</ol><p class="ft">Play ball! Enjoy the celebration.</p></div><button class="back" id="bk">Search again</button>`;
 document.getElementById("bk").onclick=()=>{q.value="";out.innerHTML="";q.focus()};
 }
 function search(){
