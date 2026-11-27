@@ -130,7 +130,8 @@ if(res.length===1){lineup(res[0],false,true);return}
 showPicker();
 }
 function showPicker(){
-out.innerHTML='<p class="hint">Tap your name</p>'+res.map((g,i)=>{const d=res.some((o,j)=>j!==i&&o.n===g.n);return `<button class="opt" data-i="${i}">${nm(esc(g.n))}${d?`<small>${nm(g.t)}</small>`:""}</button>`}).join("");
+out.innerHTML='<button class="back topback" id="bp">Back to search</button><p class="hint">Tap your name</p>'+res.map((g,i)=>{const d=res.some((o,j)=>j!==i&&o.n===g.n);return `<button class="opt" data-i="${i}">${nm(esc(g.n))}${d?`<small>${nm(g.t)}</small>`:""}</button>`}).join("");
+document.getElementById("bp").onclick=()=>{out.innerHTML="";window.scrollTo({top:0});q.focus();q.select()};
 window.scrollTo({top:0});
 }
 document.getElementById("go").onclick=search;
